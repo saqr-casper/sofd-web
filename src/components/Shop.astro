@@ -1,0 +1,83 @@
+---
+import Icon from './Icon.astro';
+import ProductCard from './ProductCard.astro';
+import { BRANDS, TOP, allCats, type Product } from '../data/catalogue';
+import { CONTACT } from '../data/site';
+
+/** A searchable product grid. On the full catalogue, chips filter by rayon (top-level category). */
+interface Props {
+  products: Product[];
+  chips?: boolean;
+  search?: boolean;
+}
+const { products, chips = false, search = true } = Astro.props;
+const brands = BRANDS.filter((b) => products.some((p) => p.brand === b.slug)).sort((a, b) => a.name.localeCompare(b.name, 'fr'));
+const countFor = (slug: string) => products.filter((p) => allCats(p).includes(slug)).length;
+---
+
+<div class="shop" data-shop>
+  {
+    search && (
+      <div class="shop__bar" data-reveal>
+        <label class="shop__search">
+          <Icon name="search" />
+          <input type="search" placeholder="Rechercher un produit, une référence, une marque…" data-shop-search aria-label="Rechercher dans les produits" />
+        </label>
+        {brands.length > 1 && (
+          <label class="select">
+            <span class="sr-only">Marque</span>
+            <select data-shop-brand>
+              <option value="">Toutes les marques</option>
+              {brands.map((b) => (
+                <option value={b.slug}>{b.name}</option>
+              ))}
+            </select>
+            <Icon name="chevron" />
+          </label>
+        )}
+      </div>
+    )
+  }
+
+  {
+    chips && (
+      <div class="chips" aria-label="Rayons">
+        <button type="button" class="chip-btn is-on" data-shop-cat="" aria-pressed="true">
+          Tous <small>{products.length}</small>
+        </button>
+        {TOP.map((c) => (
+          <button type="button" class="chip-btn" data-shop-cat={c.slug} aria-pressed="false">
+            {c.name} <small>{countFor(c.slug)}</small>
+          </button>
+        ))}
+      </div>
+    )
+  }
+
+  {
+    search && (
+      <p class="shop__count" aria-live="polite">
+        <strong data-shop-count>{products.length}</strong> produits
+      </p>
+    )
+  }
+
+  <div class="products products--shop">
+    {products.map((p, i) => <ProductCard product={p} delay={(i % 4) * 0.06} />)}
+  </div>
+
+  <div class="shop__empty" data-shop-empty hidden>
+    <Icon name="search" />
+    <h3>Aucun produit ne correspond à votre recherche.</h3>
+    <p>Essayez un autre mot, ou contactez-nous : notre équipe vous répond au <a href={CONTACT.mobileHref}>{CONTACT.mobile}</a>.</p>
+  </div>
+
+  <div class="shop__more">
+    <button type="button" class="btn btn--ghost" data-shop-more hidden>Afficher plus de produits <Icon name="plus" /></button>
+  </div>
+</div>
+
+<script>
+  import { mountShop } from '../scripts/shop';
+  document.querySelectorAll<HTMLElement>('[data-shop]').forEach(mountShop);
+</script>

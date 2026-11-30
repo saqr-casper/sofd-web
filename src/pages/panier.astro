@@ -1,0 +1,84 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Icon from '../components/Icon.astro';
+import ProductCard from '../components/ProductCard.astro';
+import { CONTACT } from '../data/site';
+import { FEATURED } from '../data/catalogue';
+import { SHOP_PATH } from '../data/site';
+---
+
+<Base title="Demande de devis" description="Votre demande de devis SOFD : les équipements choisis, envoyés à notre équipe par e-mail ou WhatsApp.">
+  <PageHero eyebrow="Demande de devis" crumbs={[{ label: 'Demande de devis' }]}>
+    <Fragment slot="title">Votre demande <span class="serif">de devis</span></Fragment>
+    <p class="lead" data-reveal style="--d:.2s">
+      Ajoutez les équipements qui vous intéressent, indiquez vos coordonnées : notre équipe vous répond avec le meilleur prix.
+    </p>
+  </PageHero>
+
+  <section class="section" style="padding-top:0">
+    <div class="container">
+      <div class="devis" data-devis-full hidden>
+        <div>
+          <h2 class="h3" style="margin-bottom:20px">Équipements sélectionnés</h2>
+          <ul class="devis-list" data-devis-list></ul>
+          <a class="link-arrow" href={SHOP_PATH} style="margin-top:24px"><Icon name="plus" /> Ajouter d’autres produits</a>
+        </div>
+        <form class="form" data-devis-form={CONTACT.email} novalidate>
+          <div class="form__grid">
+            <div class="field field--full">
+              <label for="nom">Nom et prénom *</label>
+              <input id="nom" name="nom" autocomplete="name" required />
+            </div>
+            <div class="field">
+              <label for="societe">Cabinet / clinique</label>
+              <input id="societe" name="societe" autocomplete="organization" />
+            </div>
+            <div class="field">
+              <label for="ville">Ville</label>
+              <input id="ville" name="ville" autocomplete="address-level2" />
+            </div>
+            <div class="field">
+              <label for="tel">Téléphone *</label>
+              <input id="tel" name="tel" type="tel" autocomplete="tel" required />
+            </div>
+            <div class="field">
+              <label for="email">E-mail</label>
+              <input id="email" name="email" type="email" autocomplete="email" />
+            </div>
+            <div class="field field--full">
+              <label for="message">Précisions (configuration, installation, délai…)</label>
+              <textarea id="message" name="message"></textarea>
+            </div>
+          </div>
+          <div class="btn-row">
+            <button class="btn btn--primary" type="submit" data-magnetic>Envoyer par e-mail <Icon name="arrow" /></button>
+            <button class="btn btn--ghost" type="button" data-whatsapp={CONTACT.whatsapp}><Icon name="whatsapp" /> Par WhatsApp</button>
+          </div>
+          <p class="form__note" data-sent hidden>Votre messagerie s’ouvre avec la demande prête à envoyer.</p>
+        </form>
+      </div>
+
+      <div class="soon" data-devis-empty>
+        <div class="card__icon"><Icon name="clipboard" /></div>
+        <div>
+          <h2 class="h3">Votre demande de devis est vide</h2>
+          <p class="muted">Parcourez la boutique et cliquez sur « + » sur les équipements qui vous intéressent.</p>
+          <div class="btn-row" style="margin-top:24px">
+            <a class="btn btn--primary" href={SHOP_PATH} data-magnetic>Voir la boutique <Icon name="arrow" /></a>
+            <a class="btn btn--ghost" href="/contactez-nous/">Nous contacter</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:0">
+    <div class="container">
+      <p class="eyebrow" data-reveal>Une sélection de la boutique</p>
+      <div class="products" style="margin-top:28px">
+        {FEATURED.slice(0, 4).map((p, i) => <ProductCard product={p} delay={i * 0.06} />)}
+      </div>
+    </div>
+  </section>
+</Base>

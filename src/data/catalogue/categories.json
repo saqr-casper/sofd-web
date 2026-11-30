@@ -1,0 +1,152 @@
+[
+ {
+  "slug": "amalgamateur-a-capsule",
+  "name": "Amalgamateur à capsule",
+  "parent": null,
+  "path": "/categorie-produit/amalgamateur-a-capsule/"
+ },
+ {
+  "slug": "aspiration-dentaire",
+  "name": "Aspiration",
+  "parent": "aspiration-et-compresseur",
+  "path": "/categorie-produit/aspiration-et-compresseur/aspiration-dentaire/"
+ },
+ {
+  "slug": "aspiration-et-compresseur",
+  "name": "Aspiration et Compresseur",
+  "parent": null,
+  "path": "/categorie-produit/aspiration-et-compresseur/"
+ },
+ {
+  "slug": "autoclave",
+  "name": "Autoclave",
+  "parent": "sterilisation",
+  "path": "/categorie-produit/sterilisation/autoclave/"
+ },
+ {
+  "slug": "bain-a-ultrasons",
+  "name": "Bain à ultrasons",
+  "parent": "sterilisation",
+  "path": "/categorie-produit/sterilisation/bain-a-ultrasons/"
+ },
+ {
+  "slug": "compresseur",
+  "name": "Compresseur",
+  "parent": "aspiration-et-compresseur",
+  "path": "/categorie-produit/aspiration-et-compresseur/compresseur/"
+ },
+ {
+  "slug": "contre-angle-dentaire",
+  "name": "Contre angle",
+  "parent": "instruments-rotatifs-dentaires",
+  "path": "/categorie-produit/instruments-rotatifs-dentaires/contre-angle-dentaire/"
+ },
+ {
+  "slug": "detartreur-dentaire",
+  "name": "Détartreur dentaire",
+  "parent": null,
+  "path": "/categorie-produit/detartreur-dentaire/"
+ },
+ {
+  "slug": "distilleur",
+  "name": "Distilleur",
+  "parent": "sterilisation",
+  "path": "/categorie-produit/sterilisation/distilleur/"
+ },
+ {
+  "slug": "ecran-et-camera-dentaire",
+  "name": "Ecran et Caméra",
+  "parent": "imagerie",
+  "path": "/categorie-produit/imagerie/ecran-et-camera-dentaire/"
+ },
+ {
+  "slug": "endodontie",
+  "name": "Endodontie",
+  "parent": null,
+  "path": "/categorie-produit/endodontie/"
+ },
+ {
+  "slug": "fauteuil-dentaire",
+  "name": "Fauteuil dentaire",
+  "parent": null,
+  "path": "/categorie-produit/fauteuil-dentaire/"
+ },
+ {
+  "slug": "imagerie",
+  "name": "Imagerie",
+  "parent": null,
+  "path": "/categorie-produit/imagerie/"
+ },
+ {
+  "slug": "imagerie-extra-orale",
+  "name": "Imagerie extra-orale",
+  "parent": "imagerie",
+  "path": "/categorie-produit/imagerie/imagerie-extra-orale/"
+ },
+ {
+  "slug": "imagerie-intra-orale",
+  "name": "Imagerie intra-orale",
+  "parent": "imagerie",
+  "path": "/categorie-produit/imagerie/imagerie-intra-orale/"
+ },
+ {
+  "slug": "implantologie-dentaire",
+  "name": "Implantologie",
+  "parent": null,
+  "path": "/categorie-produit/implantologie-dentaire/"
+ },
+ {
+  "slug": "instruments-rotatifs-dentaires",
+  "name": "Instrument rotatif",
+  "parent": null,
+  "path": "/categorie-produit/instruments-rotatifs-dentaires/"
+ },
+ {
+  "slug": "lampe-blanchiment-dentaire",
+  "name": "Lampe de blanchiment",
+  "parent": null,
+  "path": "/categorie-produit/lampe-blanchiment-dentaire/"
+ },
+ {
+  "slug": "lampe-photo",
+  "name": "Lampe photo",
+  "parent": null,
+  "path": "/categorie-produit/lampe-photo/"
+ },
+ {
+  "slug": "meuble-dentaire",
+  "name": "Meuble dentaire",
+  "parent": null,
+  "path": "/categorie-produit/meuble-dentaire/"
+ },
+ {
+  "slug": "rotor-turbine-dentaire",
+  "name": "Rotor turbine",
+  "parent": "instruments-rotatifs-dentaires",
+  "path": "/categorie-produit/instruments-rotatifs-dentaires/rotor-turbine-dentaire/"
+ },
+ {
+  "slug": "scanner-intra-oral",
+  "name": "Scanner Intraoral",
+  "parent": "imagerie",
+  "path": "/categorie-produit/imagerie/scanner-intra-oral/"
+ },
+ {
+  "slug": "soudeuse",
+  "name": "Soudeuse",
+  "parent": "sterilisation",
+  "path": "/categorie-produit/sterilisation/soudeuse/"
+ },
+ {
+  "slug": "sterilisation",
+  "name": "Stérilisation",
+  "parent": null,
+  "path": "/categorie-produit/sterilisation/"
+ },
+ {
+  "slug": "turbine-dentaire",
+  "name": "Turbine",
+  "parent": "instruments-rotatifs-dentaires",
+  "path": "/categorie-produit/instruments-rotatifs-dentaires/turbine-dentaire/"
+ }
+]

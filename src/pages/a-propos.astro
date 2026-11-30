@@ -1,0 +1,82 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Icon from '../components/Icon.astro';
+import CTA from '../components/CTA.astro';
+import { COMMITMENTS, STORY, STORY_TITLE, TIMELINE } from '../data/about';
+import { CONTACT } from '../data/site';
+---
+
+<Base
+  title="SOFD Dental – Fournisseur de matériel dentaire au Maroc depuis 1991"
+  description="Fournisseur de matériel dentaire au Maroc depuis 1991. SOFD Dental propose des équipements certifiés et innovants pour les professionnels de la santé bucco-dentaire."
+>
+  <PageHero eyebrow="À propos" crumbs={[{ label: 'À propos' }]}>
+    <Fragment slot="title">Votre partenaire de confiance <span class="serif">depuis 1991</span></Fragment>
+    <p class="lead" data-reveal style="--d:.2s">{STORY_TITLE.replace('SOFD : Votre', 'SOFD, votre')}.</p>
+  </PageHero>
+
+  <section class="section" style="padding-top:0">
+    <div class="container">
+      <div class="split">
+        <div class="split__media" data-reveal data-parallax>
+          <img src="/img/about/boutique-rabat.webp" alt="La boutique SOFD, rue Casablanca, Rabat" width="1360" height="968" loading="lazy" />
+        </div>
+        <div class="split__text">
+          <p class="eyebrow" data-reveal><span class="num">01</span> Notre histoire</p>
+          <h2 class="h2" data-split>Des années 70 <span class="serif">à aujourd’hui</span></h2>
+          <p class="lead" data-reveal style="margin-top:28px">{STORY}</p>
+          <p data-reveal style="margin-top:24px">
+            <a class="link-arrow" href={CONTACT.maps} target="_blank" rel="noopener"><Icon name="pin" /> {CONTACT.street}, {CONTACT.city}</a>
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:0">
+    <div class="container">
+      <div class="timeline" data-timeline>
+        <div class="timeline__fill"></div>
+        {
+          TIMELINE.map((t) => (
+            <div class="tl">
+              <div class="tl__year">{t.year}</div>
+              <div>
+                <h3>{t.title}</h3>
+                <p>{t.text}</p>
+              </div>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow" data-reveal><span class="num">02</span> Nos engagements</p>
+          <h2 class="h2" data-split>Au service de <span class="serif">votre pratique</span></h2>
+        </div>
+      </div>
+      <div class="commitments">
+        {
+          COMMITMENTS.map((c, i) => (
+            <article class="card commitment" data-reveal style={`--d:${(i % 2) * 0.08}s`}>
+              <span class="card__num">0{i + 1}</span>
+              <div class="card__icon">
+                <Icon name={c.icon} />
+              </div>
+              <h3>{c.title}</h3>
+              <p>{c.text}</p>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <CTA />
+</Base>

@@ -1,0 +1,78 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import Icon from '../../components/Icon.astro';
+import Shop from '../../components/Shop.astro';
+import CTA from '../../components/CTA.astro';
+import { CATEGORIES, RAYONS, categoryBySlug, childrenOf, countIn, productsIn, type Category } from '../../data/catalogue';
+import { CONTACT, SHOP_PATH } from '../../data/site';
+
+export function getStaticPaths() {
+  return CATEGORIES.map((c) => ({ params: { path: c.path.replace(/^\/categorie-produit\/|\/$/g, '') }, props: { cat: c } }));
+}
+const { cat } = Astro.props as { cat: Category };
+const parent = cat.parent ? categoryBySlug(cat.parent)! : null;
+const top = parent ?? cat;
+const siblings = childrenOf(top.slug);
+const products = productsIn(cat.slug);
+const rayon = RAYONS[top.slug];
+const crumbs = [{ label: 'Boutique', href: SHOP_PATH }, ...(parent ? [{ label: parent.name, href: parent.path }] : []), { label: cat.name }];
+const n = products.length;
+const lead = parent
+  ? `${n} équipement${n > 1 ? 's' : ''} du rayon ${parent.name.toLowerCase()}, sélectionné${n > 1 ? 's' : ''} par SOFD.`
+  : `${rayon.lead}. ${n} équipement${n > 1 ? 's' : ''} sélectionné${n > 1 ? 's' : ''} par SOFD.`;
+---
+
+<Base title={cat.name} description={`${cat.name} · ${lead}`} image={products[0]?.images[0]?.src}>
+  <PageHero eyebrow={parent ? parent.name : 'Boutique'} crumbs={crumbs}>
+    <Fragment slot="title">{cat.name}</Fragment>
+    <p class="lead" data-reveal style="--d:.2s">{lead}</p>
+    {
+      siblings.length > 0 && (
+        <nav class="brand-switch" aria-label={`Rayon ${top.name}`} data-reveal style="--d:.3s">
+          <a href={top.path} aria-current={!parent ? 'page' : undefined}>
+            <Icon name={rayon.icon as any} /> Tout le rayon
+            <small>{countIn(top.slug)}</small>
+          </a>
+          {siblings
+            .filter((s) => countIn(s.slug) > 0 || s.slug === cat.slug)
+            .map((s) => (
+              <a href={s.path} aria-current={s.slug === cat.slug ? 'page' : undefined}>
+                {s.name} <small>{countIn(s.slug)}</small>
+              </a>
+            ))}
+        </nav>
+      )
+    }
+  </PageHero>
+
+  <section class="section" style="padding-top:0">
+    <div class="container">
+      {
+        products.length ? (
+          <Shop products={products} search={products.length > 8} />
+        ) : (
+          <div class="soon" data-reveal>
+            <div class="card__icon">
+              <Icon name={rayon.icon as any} />
+            </div>
+            <div>
+              <h2 class="h3">{cat.name} : nous consulter</h2>
+              <p class="muted">Dites-nous ce que vous recherchez : notre équipe vous répond et vous conseille.</p>
+              <div class="btn-row" style="margin-top:24px">
+                <a class="btn btn--primary" href={`/contactez-nous/?sujet=${encodeURIComponent(cat.name)}`} data-magnetic>
+                  Nous consulter <Icon name="arrow" />
+                </a>
+                <a class="btn btn--ghost" href={CONTACT.telHref}>
+                  <Icon name="phone" /> {CONTACT.tel}
+                </a>
+              </div>
+            </div>
+          </div>
+        )
+      }
+    </div>
+  </section>
+
+  <CTA />
+</Base>

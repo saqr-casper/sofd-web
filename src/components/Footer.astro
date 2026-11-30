@@ -1,0 +1,71 @@
+---
+import Icon from './Icon.astro';
+import { CONTACT, NAV, SITE, SOCIAL } from '../data/site';
+import { TOP } from '../data/catalogue';
+const year = new Date().getFullYear();
+const icons = { Facebook: 'facebook', Instagram: 'instagram' } as const;
+---
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer__grid footer__grid--4">
+      <div class="footer__brand">
+        <img class="logo-on-dark" src="/img/brand/wordmark-light.png" alt="SOFD.ma — plus de 50 ans d’expérience" width="720" height="169" />
+        <img class="logo-on-light" src="/img/brand/wordmark.png" alt="SOFD.ma — plus de 50 ans d’expérience" width="720" height="169" />
+        <p><strong>SOFD Dental</strong></p>
+        <p>{SITE.pitch}</p>
+        <div class="socials">
+          {
+            SOCIAL.map((s) => (
+              <a href={s.href} target="_blank" rel="noopener" aria-label={s.name}>
+                <Icon name={icons[s.name as keyof typeof icons]} />
+              </a>
+            ))
+          }
+        </div>
+      </div>
+      <div>
+        <h4>Liens rapides</h4>
+        <ul>
+          <li><a href="/">Accueil</a></li>
+          {NAV.map((n) => <li><a href={n.href}>{n.label}</a></li>)}
+          <li><a href="/panier/">Demande de devis</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Nos rayons</h4>
+        <ul>
+          {TOP.slice(0, 8).map((c) => <li><a href={c.path}>{c.name}</a></li>)}
+        </ul>
+      </div>
+      <div>
+        <h4>Horaires</h4>
+        <ul>
+          <li><span class="muted">{CONTACT.hours.days} :</span><br />{CONTACT.hours.time}</li>
+        </ul>
+        <h4 style="margin-top:28px">Adresse</h4>
+        <ul>
+          <li>
+            <a href={CONTACT.maps} target="_blank" rel="noopener">{CONTACT.company}<br />{CONTACT.street}<br />{CONTACT.city}, {CONTACT.zip}<br />{CONTACT.country}</a>
+          </li>
+        </ul>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <ul>
+          <li><a href={`mailto:${CONTACT.email}`}>E-mail : {CONTACT.email}</a></li>
+          <li><a href={CONTACT.whatsapp} target="_blank" rel="noopener">WhatsApp : {CONTACT.mobile}</a></li>
+          {CONTACT.phones.map((t) => <li><a href={`tel:+212${t.replace(/\D/g, '').slice(1)}`}>Téléphone : {t}</a></li>)}
+          <li><span class="muted">Fax : {CONTACT.fax}</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="footer__giant" aria-hidden="true">SOFD<span>Dental</span></div>
+  <div class="footer__bottom">
+    <div class="container">
+      <span>© SOFD {year} – Tous droits réservés</span>
+      <span>Matériel et fournitures dentaires · Rabat, depuis 1991</span>
+    </div>
+  </div>
+</footer>

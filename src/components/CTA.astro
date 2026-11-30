@@ -1,0 +1,27 @@
+---
+import Icon from './Icon.astro';
+import { CONTACT } from '../data/site';
+---
+
+<section class="section section--tight">
+  <div class="container">
+    <div class="cta" data-reveal>
+      <div class="cta__grid">
+        <div>
+          <p class="eyebrow">Contact</p>
+          <h2 class="h2" data-split>Un projet d’équipement&nbsp;? <span class="serif">Parlons-en</span></h2>
+          <p class="muted" style="margin-top:20px;max-width:46ch">{CONTACT.hours.days} : {CONTACT.hours.time}. {CONTACT.street}, {CONTACT.city}.</p>
+          <div class="btn-row" style="margin-top:32px">
+            <a class="btn btn--primary" href="/contactez-nous/" data-magnetic>Laissez-nous un message <Icon name="arrow" /></a>
+            <a class="btn btn--ghost" href={CONTACT.whatsapp} target="_blank" rel="noopener"><Icon name="whatsapp" /> WhatsApp</a>
+          </div>
+        </div>
+        <div class="cta__contact">
+          <a href={CONTACT.telHref}><span><small>Téléphone</small><strong>{CONTACT.tel}</strong></span><Icon name="phone" /></a>
+          <a href={CONTACT.whatsapp} target="_blank" rel="noopener"><span><small>WhatsApp</small><strong>{CONTACT.mobile}</strong></span><Icon name="whatsapp" /></a>
+          <a href={`mailto:${CONTACT.email}`}><span><small>E-mail</small><strong>{CONTACT.email}</strong></span><Icon name="mail" /></a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

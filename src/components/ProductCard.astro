@@ -1,0 +1,61 @@
+---
+import Icon from './Icon.astro';
+import { allCats, brandOf, mad, mainCategory, productPath, searchText, type Product } from '../data/catalogue';
+interface Props {
+  product: Product;
+  delay?: number;
+  eager?: boolean;
+}
+const { product: p, delay = 0, eager = false } = Astro.props;
+const brand = brandOf(p);
+const cat = mainCategory(p);
+const img = p.images[0];
+---
+
+<article class="pcard" data-reveal style={`--d:${delay}s`} data-search={searchText(p)} data-brand={brand?.slug ?? ''} data-cats={allCats(p).join(' ')}>
+  <a href={productPath(p)} class="pcard__link" aria-label={p.name}>
+    <div data-tilt="10">
+      <div class="pcard__media" data-tilt-target>
+        {brand && <span class="pcard__tag">{brand.name}</span>}
+        {p.onSale && <span class="pcard__promo">Promo</span>}
+        {
+          img ? (
+            <img src={img.thumb} alt={p.name} width="480" height="480" loading={eager ? 'eager' : 'lazy'} decoding="async" />
+          ) : (
+            <img src="/img/brand/mark.png" alt="" class="pcard__placeholder" loading="lazy" />
+          )
+        }
+      </div>
+    </div>
+  </a>
+  <div class="pcard__body">
+    {cat && <div class="pcard__kicker">{cat.name}</div>}
+    <h3 class="pcard__title"><a href={productPath(p)}>{p.name}</a></h3>
+    {
+      p.price ? (
+        <p class="pcard__price">
+          {p.regular && <s>{mad(p.regular)}</s>}
+          <strong>{mad(p.price)}</strong>
+        </p>
+      ) : (
+        <p class="pcard__price pcard__price--quote">Sur devis</p>
+      )
+    }
+    <div class="pcard__actions">
+      <a class="link-arrow" href={productPath(p)}>Découvrir <Icon name="arrow" /></a>
+      <button
+        type="button"
+        class="pcard__devis"
+        data-devis-add
+        data-slug={p.slug}
+        data-name={p.name}
+        data-ref={p.ref}
+        data-thumb={img?.thumb ?? ''}
+        aria-label={`Ajouter ${p.name} à ma demande de devis`}
+        title="Ajouter à ma demande de devis"
+      >
+        <Icon name="plus" class="on-off" /><Icon name="check" class="on-on" />
+      </button>
+    </div>
+  </div>
+</article>

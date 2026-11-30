@@ -1,0 +1,93 @@
+---
+import Icon from './Icon.astro';
+import { CONTACT, NAV, SHOP_PATH } from '../data/site';
+import { RAYONS, TOP, countIn } from '../data/catalogue';
+
+const path = Astro.url.pathname.replace(/\/$/, '') || '/';
+const isCurrent = (href: string, mega?: boolean) => {
+  if (mega) return path === SHOP_PATH.replace(/\/$/, '') || /^\/(categorie-produit|produit)(\/|$)/.test(path);
+  const h = href.replace(/\/$/, '') || '/';
+  if (h === '/nos-partenaires') return path === h || path.startsWith('/marque/');
+  return path === h || path.startsWith(h + '/');
+};
+---
+
+<header class="header" data-header>
+  <div class="container header__inner">
+    <a class="brand" href="/" aria-label="SOFD, accueil">
+      <img class="logo-on-dark" src="/img/brand/wordmark-light-notag.png" alt="SOFD" width="560" height="129" />
+      <img class="logo-on-light" src="/img/brand/wordmark-notag.png" alt="SOFD" width="560" height="129" />
+    </a>
+
+    <nav class="nav" aria-label="Navigation principale">
+      {
+        NAV.map((item) =>
+          item.mega ? (
+            <div class="nav__item">
+              <a class="nav__link" href={item.href} aria-current={isCurrent(item.href, true) ? 'page' : undefined}>
+                {item.label}
+                <Icon name="chevron" />
+              </a>
+              <div class="mega mega--metiers mega--rayons">
+                {TOP.map((c) => (
+                  <a href={c.path} class="mega__metier">
+                    <i class="mega__icon" aria-hidden="true">
+                      <Icon name={RAYONS[c.slug].icon as any} />
+                    </i>
+                    <span>
+                      <strong>{c.name}</strong>
+                      <span>
+                        {countIn(c.slug)} produit{countIn(c.slug) > 1 ? 's' : ''}
+                      </span>
+                    </span>
+                  </a>
+                ))}
+                <a class="mega__all" href={SHOP_PATH}>
+                  <span>
+                    <strong>Toute la boutique</strong>
+                    <span>Recherchez parmi nos équipements par nom, marque ou rayon</span>
+                  </span>
+                  <i class="mega__go" aria-hidden="true">
+                    <Icon name="arrow" />
+                  </i>
+                </a>
+              </div>
+            </div>
+          ) : (
+            <a class="nav__link" href={item.href} aria-current={isCurrent(item.href) ? 'page' : undefined}>
+              {item.label}
+            </a>
+          ),
+        )
+      }
+    </nav>
+
+    <div class="header__cta">
+      <a class="btn btn--ghost btn--sm header__tel" href={CONTACT.telHref}><Icon name="phone" /> {CONTACT.tel}</a>
+      <a class="devis-btn" href="/panier/" aria-label="Ma demande de devis" title="Ma demande de devis" data-devis-link>
+        <Icon name="clipboard" />
+        <b data-devis-count hidden>0</b>
+      </a>
+      <button class="theme-toggle" type="button" data-theme-toggle aria-label="Basculer entre le thème clair et sombre">
+        <Icon name="moon" class="moon" />
+        <Icon name="sun" class="sun" />
+      </button>
+      <a class="btn btn--primary btn--sm" href="/contactez-nous/" data-magnetic>Contact</a>
+      <button class="burger" type="button" aria-label="Menu" aria-expanded="false" data-burger><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+
+<nav class="mobile-menu" aria-label="Menu mobile">
+  <a href="/">Accueil</a>
+  <a href={SHOP_PATH}>Boutique</a>
+  <div class="sub">
+    {TOP.map((c) => <a href={c.path}>{c.name}</a>)}
+  </div>
+  <a href="/promotions/">Promotions</a>
+  <a href="/nos-partenaires/">Nos marques</a>
+  <a href="/a-propos/">À propos</a>
+  <a href="/panier/">Demande de devis</a>
+  <a href="/contactez-nous/">Contact</a>
+  <a class="btn btn--primary" href={CONTACT.whatsapp} target="_blank" rel="noopener"><Icon name="whatsapp" /> {CONTACT.mobile}</a>
+</nav>

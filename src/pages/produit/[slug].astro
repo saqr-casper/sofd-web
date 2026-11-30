@@ -1,0 +1,219 @@
+---
+import Base from '../../layouts/Base.astro';
+import Icon from '../../components/Icon.astro';
+import ProductCard from '../../components/ProductCard.astro';
+import CTA from '../../components/CTA.astro';
+import { PRODUCTS, brandOf, brandPath, categoryBySlug, mad, mainCategory, related, type Product } from '../../data/catalogue';
+import { CONTACT, SHOP_PATH } from '../../data/site';
+
+export function getStaticPaths() {
+  return PRODUCTS.map((p) => ({ params: { slug: p.slug }, props: { p } }));
+}
+const { p } = Astro.props as { p: Product };
+const brand = brandOf(p);
+const cat = mainCategory(p);
+const parent = cat?.parent ? categoryBySlug(cat.parent) : null;
+const crumbs = [{ name: 'Boutique', path: SHOP_PATH }, ...(parent ? [parent] : []), ...(cat ? [cat] : [])];
+const more = related(p, 4);
+const description = `${p.name}${brand ? ` (${brand.name})` : ''} : ${p.features[0] ?? p.excerpt}`.slice(0, 220);
+const ask = `Bonjour, je souhaite des informations sur : ${p.name}`;
+---
+
+<Base title={p.name} description={description} image={p.images[0]?.src}>
+  <section class="pp">
+    <div class="container pp__grid">
+      <div class="pp__gallery" data-gallery>
+        <div data-tilt="5" style="perspective:1400px" data-reveal>
+          <div class="pp__stage" data-tilt-target>
+            {brand?.logo && <img class="pp__brand" src={brand.logo} alt={brand.name} loading="lazy" />}
+            {p.onSale && <span class="pcard__promo">Promo</span>}
+            {
+              p.images.length ? (
+                <img class="pp__main" src={p.images[0].src} alt={p.name} width="600" height="600" data-main fetchpriority="high" />
+              ) : (
+                <img class="pp__main pp__main--none" src="/img/brand/mark.png" alt="" />
+              )
+            }
+          </div>
+        </div>
+        {
+          p.images.length > 1 && (
+            <div class="pp__thumbs" role="list" data-reveal style="--d:.1s">
+              {p.images.map((im, i) => (
+                <button type="button" class:list={['pp__thumb', { 'is-on': i === 0 }]} data-src={im.src} aria-label={`Photo ${i + 1} de ${p.images.length}`}>
+                  <img src={im.thumb} alt="" loading="lazy" />
+                </button>
+              ))}
+            </div>
+          )
+        }
+      </div>
+
+      <div class="pp__info">
+        <nav class="crumbs" aria-label="Fil d’Ariane" data-reveal>
+          <a href="/">Accueil</a>
+          {
+            crumbs.map((c) => (
+              <>
+                <span aria-hidden="true">/</span>
+                <a href={c.path}>{c.name}</a>
+              </>
+            ))
+          }
+        </nav>
+        <p class="eyebrow" data-reveal>{[cat?.name, brand?.name].filter(Boolean).join(' · ')}</p>
+        <h1 class="h1 pp__title" data-split>{p.name}</h1>
+        {
+          p.price ? (
+            <p class="pp__price pp__price--amount" data-reveal style="--d:.15s">
+              {p.regular && <s>{mad(p.regular)}</s>}
+              <strong>{mad(p.price)}</strong>
+              {p.onSale && <span class="chip">Promo</span>}
+            </p>
+          ) : (
+            <p class="pp__price" data-reveal style="--d:.15s">
+              <Icon name="clipboard" /> Sur devis
+            </p>
+          )
+        }
+        {
+          p.features.length > 0 && (
+            <ul class="list-check pp__features" data-reveal style="--d:.2s">
+              {p.features.map((f) => (
+                <li>{f}</li>
+              ))}
+            </ul>
+          )
+        }
+
+        <div class="btn-row pp__actions" data-reveal style="--d:.25s">
+          <button
+            type="button"
+            class="btn btn--primary pp__devis"
+            data-devis-add
+            data-slug={p.slug}
+            data-name={p.name}
+            data-ref={p.ref}
+            data-thumb={p.images[0]?.thumb ?? ''}
+            data-label-off="Ajouter à ma demande de devis"
+            data-magnetic
+          >
+            <Icon name="plus" class="on-off" /><Icon name="check" class="on-on" /> <span data-label>Ajouter à ma demande de devis</span>
+          </button>
+          <a class="btn btn--ghost btn--icon" href={`${CONTACT.whatsapp}?text=${encodeURIComponent(ask)}`} target="_blank" rel="noopener" aria-label="Demander par WhatsApp" title="Demander par WhatsApp">
+            <Icon name="whatsapp" />
+          </a>
+          <a class="btn btn--ghost btn--icon" href={CONTACT.telHref} aria-label={`Appeler le ${CONTACT.tel}`} title={`Appeler le ${CONTACT.tel}`}>
+            <Icon name="phone" />
+          </a>
+        </div>
+
+        <dl class="pp__meta" data-reveal style="--d:.3s">
+          {
+            brand && (
+              <div>
+                <dt>Marque</dt>
+                <dd>
+                  <a href={brandPath(brand)}>{brand.name}</a>
+                </dd>
+              </div>
+            )
+          }
+          {
+            cat && (
+              <div>
+                <dt>Catégorie</dt>
+                <dd>
+                  <a href={cat.path}>{cat.name}</a>
+                  {parent && (
+                    <>
+                      {' · '}
+                      <a href={parent.path}>{parent.name}</a>
+                    </>
+                  )}
+                </dd>
+              </div>
+            )
+          }
+          {
+            p.ref && (
+              <div>
+                <dt>Référence</dt>
+                <dd>{p.ref}</dd>
+              </div>
+            )
+          }
+          <div>
+            <dt>Garantie</dt>
+            <dd>Satisfait ou remboursé</dd>
+          </div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  {
+    p.description && (
+      <section class="section pp__body" style="padding-top:clamp(40px,6vw,80px)">
+        <div class="container">
+          <div class="pp__section" id="description">
+            <h2 class="h3 pp__h">Description</h2>
+            <div class="prose" data-reveal set:html={p.description} />
+          </div>
+        </div>
+      </section>
+    )
+  }
+
+  {
+    more.length > 0 && (
+      <section class="section" style="padding-top:0">
+        <div class="container">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow" data-reveal>Autres produits de la même catégorie</p>
+              <h2 class="h2" data-split>
+                Dans le rayon <span class="serif">{cat?.name.toLowerCase()}</span>
+              </h2>
+            </div>
+            {cat && (
+              <p data-reveal>
+                <a class="link-arrow" href={cat.path}>
+                  Voir tout le rayon <Icon name="arrow" />
+                </a>
+              </p>
+            )}
+          </div>
+          <div class="products">
+            {more.map((r, i) => (
+              <ProductCard product={r} delay={i * 0.06} />
+            ))}
+          </div>
+        </div>
+      </section>
+    )
+  }
+
+  <CTA />
+
+  <script>
+    // Gallery: a thumbnail swaps the main photo.
+    document.querySelectorAll<HTMLElement>('[data-gallery]').forEach((g) => {
+      const main = g.querySelector<HTMLImageElement>('[data-main]');
+      const thumbs = [...g.querySelectorAll<HTMLButtonElement>('.pp__thumb')];
+      thumbs.forEach((t) =>
+        t.addEventListener('click', () => {
+          if (!main) return;
+          main.classList.add('is-swapping');
+          const img = new Image();
+          img.onload = () => {
+            main.src = t.dataset.src!;
+            main.classList.remove('is-swapping');
+          };
+          img.src = t.dataset.src!;
+          thumbs.forEach((x) => x.classList.toggle('is-on', x === t));
+        }),
+      );
+    });
+  </script>
+</Base>

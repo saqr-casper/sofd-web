@@ -1,0 +1,61 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import CTA from '../components/CTA.astro';
+import { BRANDS, brandBySlug, brandPath } from '../data/catalogue';
+import { PARTNERS } from '../data/site';
+
+const partners = PARTNERS.map((p) => ({ ...p, brand: brandBySlug(p.slug)! })).filter((p) => p.brand);
+const others = BRANDS.filter((b) => !PARTNERS.some((p) => p.slug === b.slug)).sort((a, b) => b.count - a.count || a.name.localeCompare(b.name));
+---
+
+<Base title="Nos marques" description="Les marques distribuées par SOFD : Owandy, Gnatus, Woson, COXO, Sonz, Saevo, Ardet, Airel-Quetin, 4TEK et d’autres fabricants reconnus.">
+  <PageHero eyebrow="Nos marques" crumbs={[{ label: 'Nos marques' }]}>
+    <Fragment slot="title">Nos <span class="serif">marques</span></Fragment>
+    <p class="lead" data-reveal style="--d:.2s">Notre objectif est de répondre aux besoins de nos clients en leur proposant des produits de qualité à un prix compétitif.</p>
+  </PageHero>
+
+  <section class="section" style="padding-top:0">
+    <div class="container">
+      <div class="logos logos--partners">
+        {
+          partners.map(({ brand, note }, i) => (
+            <a class="logo-card" href={brandPath(brand)} data-reveal style={`--d:${(i % 5) * 0.05}s`}>
+              <span class="logo-tile">
+                <img src={brand.logo!} alt={brand.name} loading="lazy" />
+              </span>
+              <strong>{brand.name}</strong>
+              <span>{note}</span>
+            </a>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:0">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow" data-reveal>Également au catalogue</p>
+          <h2 class="h2" data-split>Des fabricants <span class="serif">reconnus</span></h2>
+        </div>
+      </div>
+      <div class="logos logos--partners">
+        {
+          others.map((b, i) => (
+            <a class="logo-card" href={brandPath(b)} data-reveal style={`--d:${(i % 5) * 0.05}s`}>
+              <span class="logo-tile">{b.logo ? <img src={b.logo} alt={b.name} loading="lazy" /> : <span class="brand-name-tile">{b.name}</span>}</span>
+              <strong>{b.name}</strong>
+              <span>
+                {b.count} produit{b.count > 1 ? 's' : ''}
+              </span>
+            </a>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <CTA />
+</Base>

@@ -1,0 +1,343 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import ProductCard from '../components/ProductCard.astro';
+import CTA from '../components/CTA.astro';
+import { PARTNERS, SHOP_PATH, SITE } from '../data/site';
+import { COMMITMENTS, STORY } from '../data/about';
+import { BRANDS, FEATURED, PRODUCTS, PROMOTIONS, RAYONS, TOP, brandBySlug, brandPath, countIn, mad, productBySlug, productPath } from '../data/catalogue';
+import { existsSync } from 'node:fs';
+import { join } from 'node:path';
+
+// The scroll-scrubbed film appears once its frames exist (scripts/make_film.py makes them).
+const hasFilm = existsSync(join(process.cwd(), 'public/media/film/manifest.json'));
+
+const lamp = productBySlug('lampe-photo-coxo-db686-swiftplus-2000wm');
+const promo = PROMOTIONS[0];
+const partners = PARTNERS.map((p) => ({ ...p, brand: brandBySlug(p.slug)! })).filter((p) => p.brand);
+const FACTS = [
+  { value: '1991', label: 'SOFD succède à l’Établissement Sedrati Omar' },
+  { value: '50+', label: 'ans d’expérience, depuis les années 70' },
+  { value: String(BRANDS.length), label: 'marques au catalogue' },
+  { value: String(PRODUCTS.length), label: 'équipements en ligne' },
+];
+---
+
+<Base>
+  <link slot="head" rel="preload" href="/img/brand/wordmark-light-notag.png" as="image" />
+
+  <!-- The pinned 3D stage: hero → anatomy → closing → outro, all on one scroll. -->
+  <section class="stage" data-stage aria-label="SOFD">
+    <div class="stage__pin" data-pin>
+      <div class="stage__bg"></div>
+      <div class="stage__grid"></div>
+      <canvas class="stage__canvas" data-canvas aria-hidden="true"></canvas>
+      <img class="stage__fallback" src={lamp.images[0].src} alt={lamp.name} />
+      <div class="stage__vignette"></div>
+      <svg class="stage__lines" data-lines aria-hidden="true"></svg>
+
+      <div class="beat beat--hero" data-beat="-1,0.19">
+        <div class="container">
+          <div>
+            <p class="eyebrow">SOFD Dental · Rabat, depuis 1991</p>
+            <h1 class="display">Matériel dentaire de <span class="serif">qualité</span></h1>
+            <p class="lead">{SITE.pitch}</p>
+            <div class="btn-row">
+              <a class="btn btn--primary" href={SHOP_PATH} data-magnetic>Voir la boutique <Icon name="arrow" /></a>
+              <a class="btn btn--ghost" href="/a-propos/">Qui sommes-nous</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="beat beat--title" data-beat="0.24,0.8">
+        <p class="eyebrow" style="justify-content:center">Lampe à photopolymériser · COXO DB686 Swift</p>
+        <h2 class="h2">Anatomie d’une <span class="serif">lumière</span></h2>
+      </div>
+
+      <div class="callout" data-callout="head" data-side="left" data-at="0.38">
+        <span class="callout__k">01 · Tête</span>
+        <h3>Pivotante à 360°</h3>
+        <p>Une petite tête qui atteint facilement toutes les zones de la bouche.</p>
+      </div>
+      <div class="callout" data-callout="lens" data-side="right" data-at="0.44">
+        <span class="callout__k">02 · Lumière LED</span>
+        <h3>385 – 515 nm</h3>
+        <p>Une puissance jusqu’à 3000 mW/cm², une lumière stable, sans perte d’intensité.</p>
+      </div>
+      <div class="callout" data-callout="neck" data-side="left" data-at="0.5">
+        <span class="callout__k">03 · Puissance</span>
+        <h3>2000 mW et fonction Boost</h3>
+        <p>Un durcissement rapide et homogène, et un Boost pour le collage en orthodontie.</p>
+      </div>
+      <div class="callout" data-callout="screen" data-side="right" data-at="0.56">
+        <span class="callout__k">04 · Écran LED</span>
+        <h3>Standard, progressif, composite</h3>
+        <p>La durée et l’intensité se règlent d’un simple geste.</p>
+      </div>
+      <div class="callout" data-callout="battery" data-side="left" data-at="0.62">
+        <span class="callout__k">05 · Autonomie</span>
+        <h3>Très grande autonomie</h3>
+        <p>Sans fil, légère et ergonomique, avec un design antidérapant.</p>
+      </div>
+      <div class="callout" data-callout="base" data-side="right" data-at="0.68">
+        <span class="callout__k">06 · Recharge</span>
+        <h3>Socle de charge</h3>
+        <p>Elle se recharge sur secteur, posée sur son socle.</p>
+      </div>
+
+      <div class="beat beat--caption" data-beat="0.79,0.9">
+        <p class="eyebrow" style="justify-content:center">Polymérisation</p>
+        <p class="h3">Les composites durcis <span class="serif">en quelques secondes</span></p>
+      </div>
+
+      <div class="beat beat--outro" data-beat="0.9,2">
+        <div class="container">
+          <div>
+            <p class="eyebrow">Depuis 1991 · Rabat</p>
+            <h2 class="h1">Votre partenaire de <span class="serif">confiance</span> en équipements dentaires</h2>
+            <div class="btn-row" style="margin-top:36px">
+              <a class="btn btn--primary" href={productPath(lamp)} data-magnetic>Découvrir la lampe <Icon name="arrow" /></a>
+              <a class="btn btn--ghost" href={SHOP_PATH}>Toute la boutique</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="stage__hint" data-hint data-beat="-1,0.15" aria-hidden="true">
+        <span class="stage__hint-pill">
+          <span class="hint-fine">Glissez pour faire pivoter · Cliquez pour ouvrir</span>
+          <span class="hint-touch">Glissez pour pivoter · Touchez pour ouvrir</span>
+        </span>
+      </div>
+
+      <div class="scroll-cue" data-beat="-1,0.08" aria-hidden="true"><span>Défiler</span><i></i></div>
+      <div class="stage__progress" data-progress></div>
+    </div>
+  </section>
+
+  <div class="marquee" aria-label="Nos marques">
+    <div class="marquee__track">
+      {
+        [0, 1].map((k) => (
+          <div class="marquee__group" aria-hidden={k === 1 ? 'true' : undefined}>
+            {BRANDS.map((b) => (
+              <span class="marquee__item">{b.name}</span>
+            ))}
+          </div>
+        ))
+      }
+    </div>
+  </div>
+
+  <!-- Présentation -->
+  <section class="section" id="presentation">
+    <div class="container">
+      <div class="intro">
+        <div>
+          <p class="eyebrow" data-reveal><span class="num">01</span> Qui sommes-nous</p>
+          <h2 class="h2" data-split>Votre partenaire de confiance <span class="serif">depuis 1991</span></h2>
+          <figure class="storefront" data-reveal style="--d:.1s">
+            <img src="/img/about/boutique-rabat.webp" alt="La boutique SOFD, 16 rue Casablanca, quartier Hassan, Rabat" width="1360" height="968" loading="lazy" />
+            <figcaption><Icon name="pin" /> 16, Rue Casablanca (Quartier Hassan), Rabat</figcaption>
+          </figure>
+        </div>
+        <div class="intro__text">
+          <p data-reveal style="--d:.1s">{STORY}</p>
+          <div class="btn-row" data-reveal style="--d:.2s">
+            <a class="btn btn--ghost" href="/a-propos/">Notre histoire <Icon name="arrow" /></a>
+          </div>
+        </div>
+      </div>
+      <div class="facts">
+        {
+          FACTS.map((f, i) => (
+            <div class="fact" data-reveal style={`--d:${i * 0.08}s`}>
+              <div class="fact__value">{f.value}</div>
+              <div class="fact__label">{f.label}</div>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- Nos rayons -->
+  <section class="section" style="padding-top:0">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow" data-reveal><span class="num">02</span> Nos rayons</p>
+          <h2 class="h2" data-split>Tout pour équiper <span class="serif">votre cabinet</span></h2>
+        </div>
+        <p data-reveal>Tout le matériel et les fournitures dentaires nécessaires pour votre pratique : du fauteuil à l’imagerie, de la stérilisation aux instruments rotatifs.</p>
+      </div>
+      <div class="metiers metiers--rayons">
+        {
+          TOP.map((c, i) => (
+            <a class="metier card" href={c.path} data-reveal style={`--d:${(i % 4) * 0.06}s`}>
+              <span class="card__num">{String(i + 1).padStart(2, '0')}</span>
+              <div class="card__icon">
+                <Icon name={RAYONS[c.slug].icon as any} />
+              </div>
+              <h3>{c.name}</h3>
+              <p>{RAYONS[c.slug].lead}</p>
+              <span class="metier__count">
+                {countIn(c.slug)} produit{countIn(c.slug) > 1 ? 's' : ''} <Icon name="arrow" />
+              </span>
+            </a>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- Une sélection -->
+  <section class="section" style="padding-top:0">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow" data-reveal><span class="num">03</span> Une sélection de la boutique</p>
+          <h2 class="h2" data-split>Gnatus, Owandy, COXO, <span class="serif">Woson…</span></h2>
+        </div>
+        <p data-reveal>Des solutions performantes pour optimiser vos soins dentaires au meilleur prix du marché.</p>
+      </div>
+      <div class="products">
+        {FEATURED.map((p, i) => <ProductCard product={p} delay={(i % 4) * 0.08} />)}
+      </div>
+      <div class="btn-row" style="margin-top:40px;justify-content:center" data-reveal>
+        <a class="btn btn--ghost" href={SHOP_PATH}>Voir les {PRODUCTS.length} produits <Icon name="arrow" /></a>
+      </div>
+    </div>
+  </section>
+
+  {
+    hasFilm && (
+      <>
+        <div class="reel-fade reel-fade--in" aria-hidden="true" />
+        <section class="reel" data-film="/media/film" data-curve="0:0,1:1" aria-label="La lampe, en mouvement">
+          <div class="reel__pin">
+            <canvas class="reel__canvas" data-film-canvas aria-hidden="true" />
+            <img class="reel__poster" src="/media/film/poster.jpg" alt="" aria-hidden="true" />
+            <div class="reel__shade" />
+            <div class="reel__head" data-beat="-1,0.16">
+              <p class="eyebrow">SOFD · en mouvement</p>
+              <h2 class="h2">
+                La lumière <span class="serif">qui polymérise</span>
+              </h2>
+            </div>
+            <div class="reel__end" data-beat="0.7,2">
+              <p class="eyebrow">Depuis 1991 · Rabat</p>
+              <h2 class="h2">
+                Matériel dentaire de <span class="serif">qualité</span>
+              </h2>
+            </div>
+            <div class="reel__rail" aria-hidden="true">
+              <i data-rail />
+            </div>
+            <div class="reel__loading" aria-hidden="true">
+              <i data-loading />
+            </div>
+          </div>
+        </section>
+        <div class="reel-fade reel-fade--out" aria-hidden="true" />
+      </>
+    )
+  }
+
+  <!-- Promotions -->
+  {
+    promo && (
+      <section class="section" style="padding-top:0">
+        <div class="container">
+          <a class="promo-band" href={productPath(promo)} data-reveal>
+            <div class="promo-band__media">
+              <img src={promo.images[0]?.src} alt={promo.name} width="600" height="600" loading="lazy" />
+            </div>
+            <div class="promo-band__body">
+              <p class="eyebrow">
+                <span class="num">04</span> Promotions
+              </p>
+              <h2 class="h2">{promo.name}</h2>
+              <p class="promo-band__price">
+                {promo.regular && <s>{mad(promo.regular)}</s>}
+                <strong>{mad(promo.price!)}</strong>
+                {promo.regular && <span class="chip">−{Math.round((1 - promo.price! / promo.regular) * 100)} %</span>}
+              </p>
+              <span class="link-arrow">
+                Voir l’offre <Icon name="arrow" />
+              </span>
+            </div>
+          </a>
+        </div>
+      </section>
+    )
+  }
+
+  <!-- Nos engagements -->
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow" data-reveal><span class="num">05</span> Nos engagements</p>
+          <h2 class="h2" data-split>Une qualité reconnue, <span class="serif">un service sur mesure</span></h2>
+        </div>
+        <p data-reveal>Des marques fiables et reconnues, toutes garanties et conformes aux strictes normes sanitaires, au meilleur rapport qualité/prix.</p>
+      </div>
+      <div class="pillars pillars--4">
+        {
+          COMMITMENTS.map((e, i) => (
+            <div class="card" data-reveal style={`--d:${i * 0.08}s`}>
+              <span class="card__num">0{i + 1}</span>
+              <div class="card__icon">
+                <Icon name={e.icon} />
+              </div>
+              <h3>{e.short}</h3>
+              <p>{e.text.split('. ')[0]}.</p>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- Nos marques -->
+  <section class="section" style="padding-top:0">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow" data-reveal><span class="num">06</span> Nos marques</p>
+          <h2 class="h2" data-split>Des fabricants de <span class="serif">renommée internationale</span></h2>
+        </div>
+        <p data-reveal>
+          Notre objectif est de répondre aux besoins de nos clients en leur proposant des produits de qualité à un prix compétitif.
+          <a class="link-arrow" href="/nos-partenaires/" style="margin-top:16px">Toutes nos marques <Icon name="arrow" /></a>
+        </p>
+      </div>
+      <div class="logos logos--partners">
+        {
+          partners.map(({ brand, note }, i) => (
+            <a class="logo-card" href={brandPath(brand)} data-reveal style={`--d:${(i % 5) * 0.05}s`}>
+              <span class="logo-tile">
+                <img src={brand.logo!} alt={brand.name} loading="lazy" />
+              </span>
+              <strong>{brand.name}</strong>
+              <span>{note}</span>
+            </a>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <CTA />
+
+  <script>
+    import { mountLampStage } from '../scripts/lamp-scene';
+    import { mountFilm } from '../scripts/film-scroll';
+    const stage = document.querySelector<HTMLElement>('[data-stage]');
+    if (stage) mountLampStage(stage);
+    const film = document.querySelector<HTMLElement>('[data-film]');
+    if (film) mountFilm(film);
+  </script>
+</Base>

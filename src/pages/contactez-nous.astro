@@ -1,0 +1,111 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Icon from '../components/Icon.astro';
+import { CONTACT, SOCIAL } from '../data/site';
+const icons = { Facebook: 'facebook', Instagram: 'instagram' } as const;
+---
+
+<Base
+  title="Contactez-nous"
+  description={`Contactez SOFD à Rabat : ${CONTACT.street}. Téléphone : ${CONTACT.phones.join(' / ')} · WhatsApp : ${CONTACT.mobile} · ${CONTACT.email}`}
+>
+  <PageHero eyebrow="Contactez-nous" crumbs={[{ label: 'Contact' }]}>
+    <Fragment slot="title">Laissez-nous <span class="serif">un message</span></Fragment>
+    <p class="lead" data-reveal style="--d:.2s">{CONTACT.hours.days} : {CONTACT.hours.time}.</p>
+  </PageHero>
+
+  <section class="section" style="padding-top:0">
+    <div class="container contact">
+      <form class="form" data-mailto={CONTACT.email} data-reveal novalidate>
+        <div class="form__grid">
+          <div class="field">
+            <label for="nom">Nom</label>
+            <input id="nom" name="nom" autocomplete="name" />
+          </div>
+          <div class="field">
+            <label for="societe">Cabinet / clinique</label>
+            <input id="societe" name="societe" autocomplete="organization" />
+          </div>
+          <div class="field">
+            <label for="email">E-mail *</label>
+            <input id="email" name="email" type="email" autocomplete="email" required />
+          </div>
+          <div class="field">
+            <label for="tel">Téléphone</label>
+            <input id="tel" name="tel" type="tel" autocomplete="tel" />
+          </div>
+          <div class="field field--full">
+            <label for="sujet">Sujet</label>
+            <input id="sujet" name="sujet" />
+          </div>
+          <div class="field field--full">
+            <label for="message">Message *</label>
+            <textarea id="message" name="message" required></textarea>
+          </div>
+        </div>
+        <button class="btn btn--primary" type="submit" data-magnetic>Envoyer le message <Icon name="arrow" /></button>
+        <p class="form__note" data-sent hidden>Votre messagerie s’ouvre avec le message prêt à envoyer.</p>
+      </form>
+
+      <div class="info">
+        <a class="info__item" href={CONTACT.maps} target="_blank" rel="noopener" data-reveal>
+          <Icon name="pin" />
+          <span><small>{CONTACT.company}</small>{CONTACT.street}<br />{CONTACT.city}, {CONTACT.zip}, {CONTACT.country}</span>
+        </a>
+        <div class="info__item" data-reveal style="--d:.05s">
+          <Icon name="clock" />
+          <span><small>Horaires</small>{CONTACT.hours.days} :<br />{CONTACT.hours.time}</span>
+        </div>
+        <div class="info__item" data-reveal style="--d:.1s">
+          <Icon name="phone" />
+          <span>
+            <small>Téléphone</small>
+            {
+              CONTACT.phones.map((t, i) => (
+                <>
+                  {i > 0 && <br />}
+                  <a href={`tel:+212${t.replace(/\D/g, '').slice(1)}`}>{t}</a>
+                </>
+              ))
+            }
+            <br /><span class="muted">Fax : {CONTACT.fax}</span>
+          </span>
+        </div>
+        <a class="info__item" href={CONTACT.whatsapp} target="_blank" rel="noopener" data-reveal style="--d:.15s">
+          <Icon name="whatsapp" />
+          <span><small>WhatsApp</small>{CONTACT.mobile}</span>
+        </a>
+        <a class="info__item" href={`mailto:${CONTACT.email}`} data-reveal style="--d:.2s">
+          <Icon name="mail" />
+          <span><small>E-mail</small>{CONTACT.email}</span>
+        </a>
+        <div class="socials" data-reveal style="--d:.25s">
+          {
+            SOCIAL.map((s) => (
+              <a href={s.href} target="_blank" rel="noopener" aria-label={s.name}>
+                <Icon name={icons[s.name as keyof typeof icons]} />
+              </a>
+            ))
+          }
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:0">
+    <div class="container">
+      <a class="contact-photo" href={CONTACT.maps} target="_blank" rel="noopener" data-reveal>
+        <img src="/img/about/rabat.webp" alt="Rabat, l’esplanade du mausolée Mohammed V" width="1200" height="800" loading="lazy" />
+        <span><Icon name="pin" /> Nous trouver à Rabat, quartier Hassan <Icon name="arrow-up-right" /></span>
+      </a>
+    </div>
+  </section>
+
+  <script>
+    // Arriving from a product or rayon (?sujet=…): the subject is filled in.
+    const s = new URLSearchParams(location.search).get('sujet');
+    const f = document.querySelector<HTMLInputElement>('#sujet');
+    if (s && f) f.value = s;
+  </script>
+</Base>

@@ -1,0 +1,37 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Icon from '../components/Icon.astro';
+import Shop from '../components/Shop.astro';
+import CTA from '../components/CTA.astro';
+import { PRODUCTS, RAYONS, TOP, countIn } from '../data/catalogue';
+import { SITE } from '../data/site';
+---
+
+<!-- The shop, on the address the current menu's "Boutique" link uses. -->
+<Base title="Boutique · Vente de matériel et fourniture dentaire dans tout le Maroc" description={SITE.description}>
+  <PageHero eyebrow="Boutique" crumbs={[{ label: 'Boutique' }]}>
+    <Fragment slot="title">Vente de matériel et fourniture dentaire <span class="serif">dans tout le Maroc</span></Fragment>
+    <p class="lead" data-reveal style="--d:.2s">
+      Tout le matériel et les fournitures dentaires nécessaires pour votre pratique : recherchez parmi nos {PRODUCTS.length} équipements, puis ajoutez-les à votre
+      demande de devis.
+    </p>
+    <nav class="brand-switch" aria-label="Rayons" data-reveal style="--d:.3s">
+      {
+        TOP.map((c) => (
+          <a href={c.path}>
+            <Icon name={RAYONS[c.slug].icon as any} /> {c.name} <small>{countIn(c.slug)}</small>
+          </a>
+        ))
+      }
+    </nav>
+  </PageHero>
+
+  <section class="section" style="padding-top:0">
+    <div class="container">
+      <Shop products={PRODUCTS} chips />
+    </div>
+  </section>
+
+  <CTA />
+</Base>

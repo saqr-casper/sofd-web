@@ -1,0 +1,50 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import Shop from '../../components/Shop.astro';
+import CTA from '../../components/CTA.astro';
+import { BRANDS, PRODUCTS, brandPath, type Brand } from '../../data/catalogue';
+import { PARTNERS } from '../../data/site';
+
+export function getStaticPaths() {
+  return BRANDS.map((b) => ({ params: { slug: b.slug }, props: { brand: b } }));
+}
+const { brand } = Astro.props as { brand: Brand };
+const products = PRODUCTS.filter((p) => p.brand === brand.slug);
+const note = PARTNERS.find((p) => p.slug === brand.slug)?.note;
+const n = products.length;
+---
+
+<Base title={brand.name} description={`${brand.name} chez SOFD : ${n} produit${n > 1 ? 's' : ''} au catalogue.`} image={products[0]?.images[0]?.src}>
+  <PageHero eyebrow="Nos marques" crumbs={[{ label: 'Nos marques', href: '/nos-partenaires/' }, { label: brand.name }]}>
+    <Fragment slot="title">{brand.name}</Fragment>
+    <div class="brand-hero" data-reveal style="--d:.2s">
+      <span class="logo-tile">{brand.logo ? <img src={brand.logo} alt={brand.name} /> : <span class="brand-name-tile">{brand.name}</span>}</span>
+      <p class="lead">
+        {note && (
+          <>
+            {note}.<br />
+          </>
+        )}
+        {n} produit{n > 1 ? 's' : ''} {brand.name} au catalogue SOFD.
+      </p>
+    </div>
+    <nav class="brand-switch" aria-label="Marques" data-reveal style="--d:.3s">
+      {
+        BRANDS.map((b) => (
+          <a href={brandPath(b)} aria-current={b.slug === brand.slug ? 'page' : undefined}>
+            {b.name} <small>{b.count}</small>
+          </a>
+        ))
+      }
+    </nav>
+  </PageHero>
+
+  <section class="section" style="padding-top:0">
+    <div class="container">
+      <Shop products={products} search={products.length > 8} />
+    </div>
+  </section>
+
+  <CTA />
+</Base>

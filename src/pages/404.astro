@@ -1,0 +1,16 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Icon from '../components/Icon.astro';
+---
+
+<Base title="Page introuvable">
+  <PageHero eyebrow="Erreur 404">
+    <Fragment slot="title">Cette page <span class="serif">n’existe plus</span></Fragment>
+    <p class="lead" data-reveal style="--d:.2s">Elle a peut-être été déplacée. La boutique et nos rayons restent à portée de clic.</p>
+    <div class="btn-row" style="margin-top:36px" data-reveal>
+      <a class="btn btn--primary" href="/">Retour à l’accueil <Icon name="arrow" /></a>
+      <a class="btn btn--ghost" href="/vente-materiel-et-fourniture-dentaire-dans-tous-le-maroc/">La boutique</a>
+    </div>
+  </PageHero>
+</Base>
